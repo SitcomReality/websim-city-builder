@@ -79,10 +79,10 @@ export class InputHandler {
         this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
         if (this.isMouseDown) {
-            if (e.buttons === 2) { // Right mouse for panning
-                this.panCamera(deltaX, deltaY);
-            } else if (e.buttons === 4) { // Middle mouse for rotating/tilting
+            if (e.buttons === 2) { // Right mouse for rotating/tilting
                 this.rotateCamera(deltaX, deltaY);
+            } else if (e.buttons === 4) { // Middle mouse for panning
+                this.panCamera(deltaX, deltaY);
             }
         }
 
@@ -119,7 +119,7 @@ export class InputHandler {
 
     onContextMenu(e) {
         e.preventDefault();
-        this.handleRightClick(e);
+        // Context menu is now handled in onMouseUp to prevent it from opening on drag
     }
 
     onTouchStart(e) {
