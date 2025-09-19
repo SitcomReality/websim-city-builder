@@ -12,11 +12,13 @@ export class InputHandler {
         this.isMouseDown = false;
         this.isDragging = false;
         this.lastMousePosition = { x: 0, y: 0 };
+        this.mouseDownButton = -1;
 
         // Camera controls
         this.cameraDistance = 50;
         this.cameraHeight = 40;
         this.cameraAngle = Math.PI / 4;
+        this.cameraPitch = Math.atan(this.cameraHeight / this.cameraDistance); // elevation angle
         this.targetPosition = new THREE.Vector3(0, 0, 0);
 
         // Mobile support
@@ -56,8 +58,9 @@ export class InputHandler {
     onMouseDown(e) {
         this.isMouseDown = true;
         this.lastMousePosition = { x: e.clientX, y: e.clientY };
+        this.mouseDownButton = e.button;
 
-        if (e.button === 1) { // Middle mouse button
+        if (e.button === 1 || e.button === 2) { // Middle or Right mouse button
             e.preventDefault();
         }
     }
@@ -75,9 +78,12 @@ export class InputHandler {
         this.mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
         this.mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
 
-        // Handle camera panning with middle mouse
-        if (this.isMouseDown && e.buttons === 4) { // Middle mouse
-            this.panCamera(deltaX, deltaY);
+        if (this.isMouseDown) {
+            if (e.buttons === 2) { // Right mouse for panning
+                this.panCamera(deltaX, deltaY);
+            } else if (e.buttons === 4) { // Middle mouse for rotating/tilting
+                this.rotateCamera(deltaX, deltaY);
+            }
         }
 
         // Update placement preview
@@ -99,6 +105,7 @@ export class InputHandler {
 
         this.isMouseDown = false;
         this.isDragging = false;
+        this.mouseDownButton = -1;
     }
 
     onWheel(e) {
@@ -106,7 +113,7 @@ export class InputHandler {
         const zoomSpeed = 0.1;
         const zoomDelta = e.deltaY > 0 ? 1 + zoomSpeed : 1 - zoomSpeed;
 
-        this.cameraDistance = Math.max(20, Math.min(100, this.cameraDistance * zoomDelta));
+        this.cameraDistance = Math.max(10, Math.min(200, this.cameraDistance * zoomDelta));
         this.updateCameraPosition();
     }
 
@@ -194,21 +201,41 @@ export class InputHandler {
     }
 
     panCamera(deltaX, deltaY) {
-        const panSpeed = 0.01;
-        const right = new THREE.Vector3().crossVectors(this.camera.up, 
-            new THREE.Vector3().subVectors(this.camera.position, this.targetPosition).normalize());
+        const forward = new THREE.Vector3();
+        this.camera.getWorldDirection(forward);
+        forward.y = 0;
+        forward.normalize();
 
-        this.targetPosition.add(right.multiplyScalar(deltaX * panSpeed));
-        this.targetPosition.add(this.camera.up.clone().multiplyScalar(-deltaY * panSpeed));
+        const right = new THREE.Vector3().crossVectors(this.camera.up, forward).normalize();
+        
+        const panSpeed = 0.05 * (this.cameraDistance / 50);
+
+        this.targetPosition.add(right.multiplyScalar(-deltaX * panSpeed));
+        this.targetPosition.add(forward.multiplyScalar(deltaY * panSpeed));
+
+        this.updateCameraPosition();
+    }
+    
+    rotateCamera(deltaX, deltaY) {
+        const rotateSpeed = 0.005;
+        this.cameraAngle -= deltaX * rotateSpeed;
+        
+        const pitchSpeed = 0.005;
+        this.cameraPitch += deltaY * pitchSpeed;
+        this.cameraPitch = Math.max(0.1, Math.min(Math.PI / 2 - 0.1, this.cameraPitch));
 
         this.updateCameraPosition();
     }
 
     updateCameraPosition() {
-        const x = this.targetPosition.x + Math.cos(this.cameraAngle) * this.cameraDistance;
-        const z = this.targetPosition.z + Math.sin(this.cameraAngle) * this.cameraDistance;
+        this.cameraHeight = this.cameraDistance * Math.sin(this.cameraPitch);
+        const horizontalDistance = this.cameraDistance * Math.cos(this.cameraPitch);
 
-        this.camera.position.set(x, this.cameraHeight, z);
+        const x = this.targetPosition.x + Math.cos(this.cameraAngle) * horizontalDistance;
+        const z = this.targetPosition.z + Math.sin(this.cameraAngle) * horizontalDistance;
+        const y = this.targetPosition.y + this.cameraHeight;
+
+        this.camera.position.set(x, y, z);
         this.camera.lookAt(this.targetPosition);
     }
 
