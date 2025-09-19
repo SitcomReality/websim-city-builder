@@ -90,14 +90,33 @@ class CityBuilder {
     
     async loadModels() {
         const modelPaths = [
+            // Industrial
             '/assets/models/city-industrial/building-a.glb',
             '/assets/models/city-industrial/building-b.glb',
             '/assets/models/city-industrial/building-c.glb',
             '/assets/models/city-industrial/building-d.glb',
             '/assets/models/city-industrial/building-e.glb',
+            '/assets/models/city-industrial/building-f.glb',
+            '/assets/models/city-industrial/building-g.glb',
+            '/assets/models/city-industrial/building-h.glb',
+            '/assets/models/city-industrial/building-i.glb',
+            '/assets/models/city-industrial/building-j.glb',
+            // Roads
+            '/assets/models/city-roads/road-bend-square.glb',
+            '/assets/models/city-roads/road-bend-sidewalk.glb',
+            '/assets/models/city-roads/road-bend-barrier.glb',
+            '/assets/models/city-roads/road-bend-square-barrier.glb',
+            '/assets/models/city-roads/bridge-pillar.glb',
+            '/assets/models/city-roads/bridge-pillar-wide.glb',
             '/assets/models/city-roads/light-square.glb',
+            '/assets/models/city-roads/light-square-double.glb',
+            '/assets/models/city-roads/light-square-cross.glb',
+            '/assets/models/city-roads/light-curved.glb',
+            '/assets/models/city-roads/light-curved-double.glb',
+            '/assets/models/city-roads/light-curved-cross.glb',
             '/assets/models/city-roads/construction-cone.glb',
-            '/assets/models/city-roads/bridge-pillar.glb'
+            '/assets/models/city-roads/construction-barrier.glb',
+            '/assets/models/city-roads/construction-light.glb'
         ];
         
         for (const path of modelPaths) {
@@ -126,4 +145,3 @@ class CityBuilder {
 
 // Start the game
 new CityBuilder();
-

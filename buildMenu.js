@@ -10,7 +10,11 @@ export class BuildMenu {
                 'building-f', 'building-g', 'building-h', 'building-i', 'building-j'
             ],
             roads: [
-                'light-square', 'construction-cone', 'bridge-pillar', 'construction-barrier'
+                'road-bend-square', 'road-bend-sidewalk', 'road-bend-barrier', 'road-bend-square-barrier',
+                'bridge-pillar', 'bridge-pillar-wide',
+                'light-square', 'light-square-double', 'light-square-cross',
+                'light-curved', 'light-curved-double', 'light-curved-cross',
+                'construction-cone', 'construction-barrier', 'construction-light'
             ]
         };
     }
@@ -79,8 +83,11 @@ export class BuildMenu {
             'building-a': '🏭', 'building-b': '🏢', 'building-c': '🏗️', 'building-d': '🏭',
             'building-e': '🏢', 'building-f': '🏗️', 'building-g': '🏭', 'building-h': '🏢',
             'building-i': '🏗️', 'building-j': '🏭',
-            'light-square': '💡', 'construction-cone': '🚧', 'bridge-pillar': '🌉',
-            'construction-barrier': '🚧'
+            'road-bend-square': '🛣️', 'road-bend-sidewalk': '🛣️', 'road-bend-barrier': '🛣️', 'road-bend-square-barrier': '🛣️',
+            'bridge-pillar': '🌉', 'bridge-pillar-wide': '🌉',
+            'light-square': '💡', 'light-square-double': '💡', 'light-square-cross': '💡',
+            'light-curved': '💡', 'light-curved-double': '💡', 'light-curved-cross': '💡',
+            'construction-cone': '🚧', 'construction-barrier': '🚧', 'construction-light': '🚧'
         };
         return icons[buildingType] || '🏗️';
     }
@@ -117,4 +124,3 @@ export class BuildMenu {
         document.dispatchEvent(new CustomEvent('cancelPlacement'));
     }
 }
-
