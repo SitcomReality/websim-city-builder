@@ -1,5 +1,3 @@
-
-```javascript
 export class ContextMenu {
     constructor(gameWorld) {
         this.gameWorld = gameWorld;
