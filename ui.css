@@ -1,3 +1,5 @@
+
+```
 .menu-panel {
     position: absolute;
     top: 20px;
@@ -148,21 +150,21 @@
         top: 10px;
         right: 10px;
     }
-    
+
     .building-grid {
         grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
         gap: 6px;
     }
-    
+
     .building-button {
         padding: 10px 6px;
         font-size: 11px;
     }
-    
+
     .building-icon {
         font-size: 20px;
     }
-    
+
     .info-panel {
         bottom: 10px;
         left: 10px;
@@ -176,9 +178,109 @@
         width: calc(100vw - 20px);
         right: 10px;
     }
-    
+
     .menu-content {
         max-height: 50vh;
     }
 }
 
+.properties-panel {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    pointer-events: auto;
+    color: #333;
+    z-index: 200;
+}
+
+.properties-panel.hidden {
+    display: none;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.panel-header h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.close-button {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.close-button:hover {
+    background-color: rgba(255, 0, 0, 0.1);
+}
+
+.panel-content {
+    padding: 20px;
+}
+
+.property-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.property-label {
+    font-weight: 600;
+    color: #555;
+}
+
+.property-value {
+    color: #333;
+}
+
+.property-input {
+    padding: 4px 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.road-tools {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.tool-button {
+    width: 100%;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
+}
+
+.tool-button:hover {
+    background: #0056b3;
+}
+
+.tool-button.active {
+    background: #28a745;
+}

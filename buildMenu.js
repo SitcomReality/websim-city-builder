@@ -7,7 +7,11 @@ export class BuildMenu {
         this.buildingCategories = {
             industrial: [
                 'building-a', 'building-b', 'building-c', 'building-d', 'building-e',
-                'building-f', 'building-g', 'building-h', 'building-i', 'building-j'
+                'building-f', 'building-g', 'building-h', 'building-i', 'building-j',
+                'building-k', 'building-l', 'building-m', 'building-n', 'building-o',
+                'building-p', 'building-q', 'building-r', 'building-s', 'building-t',
+                'chimney-basic', 'chimney-small', 'chimney-medium', 'chimney-large',
+                'detail-tank'
             ],
             roads: [
                 'road-bend-square', 'road-bend-sidewalk', 'road-bend-barrier', 'road-bend-square-barrier',
@@ -83,6 +87,11 @@ export class BuildMenu {
             'building-a': '🏭', 'building-b': '🏢', 'building-c': '🏗️', 'building-d': '🏭',
             'building-e': '🏢', 'building-f': '🏗️', 'building-g': '🏭', 'building-h': '🏢',
             'building-i': '🏗️', 'building-j': '🏭',
+            'building-k': '🏭', 'building-l': '🏢', 'building-m': '🏗️', 'building-n': '🏭',
+            'building-o': '🏢', 'building-p': '🏗️', 'building-q': '🏭', 'building-r': '🏢',
+            'building-s': '🏗️', 'building-t': '🏭',
+            'chimney-basic': '🏭', 'chimney-small': '🏭', 'chimney-medium': '🏭', 'chimney-large': '🏭',
+            'detail-tank': '🏭',
             'road-bend-square': '🛣️', 'road-bend-sidewalk': '🛣️', 'road-bend-barrier': '🛣️', 'road-bend-square-barrier': '🛣️',
             'bridge-pillar': '🌉', 'bridge-pillar-wide': '🌉',
             'light-square': '💡', 'light-square-double': '💡', 'light-square-cross': '💡',

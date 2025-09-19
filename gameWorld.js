@@ -5,7 +5,7 @@ export class GameWorld {
         this.scene = scene;
         this.loader = loader;
         this.modelCache = modelCache;
-        this.gridSize = 5;
+        this.gridSize = 2; // Reduced from 5 to 2
         this.buildings = new Map();
         this.selectedBuilding = null;
         this.placementMode = null;
@@ -14,6 +14,12 @@ export class GameWorld {
         this.raycaster = new THREE.Raycaster();
         this.mouse = new THREE.Vector2();
         this.placementPreview = null;
+        
+        // Road building system
+        this.roadBuildingMode = false;
+        this.roadNodes = [];
+        this.roadPath = [];
+        this.currentRoadPreview = null;
         
         this.setupEventListeners();
     }
@@ -31,7 +37,14 @@ export class GameWorld {
     setPlacementMode(buildingType) {
         this.placementMode = buildingType;
         this.placementRotation = 0;
-        this.createPlacementPreview();
+        this.roadBuildingMode = buildingType.includes('road');
+        
+        if (this.roadBuildingMode) {
+            this.roadNodes = [];
+            this.roadPath = [];
+        } else {
+            this.createPlacementPreview();
+        }
     }
     
     cancelPlacementMode() {
@@ -98,6 +111,10 @@ export class GameWorld {
     placeBuilding(position) {
         if (!this.placementMode || !this.modelCache.has(this.placementMode)) return false;
         
+        if (this.roadBuildingMode) {
+            return this.addRoadNode(position);
+        }
+        
         const gridPos = this.snapToGrid(position);
         if (!this.isValidPlacement(gridPos)) return false;
         
@@ -120,7 +137,13 @@ export class GameWorld {
             type: this.placementMode,
             position: gridPos.clone(),
             rotation: this.placementRotation,
-            mesh: building
+            mesh: building,
+            properties: {
+                name: this.formatBuildingName(this.placementMode),
+                type: this.placementMode,
+                rotation: this.placementRotation,
+                gridPosition: `${gridPos.x}, ${gridPos.z}`
+            }
         };
         
         const key = `${gridPos.x},${gridPos.z}`;
@@ -134,6 +157,66 @@ export class GameWorld {
         }));
         
         return true;
+    }
+    
+    addRoadNode(position) {
+        const gridPos = this.snapToGrid(position);
+        this.roadNodes.push(gridPos.clone());
+        
+        // Create visual node indicator
+        const nodeGeometry = new THREE.SphereGeometry(0.3, 8, 8);
+        const nodeMaterial = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+        const nodeMesh = new THREE.Mesh(nodeGeometry, nodeMaterial);
+        nodeMesh.position.copy(gridPos);
+        nodeMesh.position.y = 0.3;
+        this.scene.add(nodeMesh);
+        
+        // If we have at least 2 nodes, create road segment
+        if (this.roadNodes.length >= 2) {
+            this.createRoadSegment();
+        }
+        
+        return true;
+    }
+    
+    createRoadSegment() {
+        const startNode = this.roadNodes[this.roadNodes.length - 2];
+        const endNode = this.roadNodes[this.roadNodes.length - 1];
+        
+        // Create road segment between nodes
+        const direction = new THREE.Vector3().subVectors(endNode, startNode);
+        const distance = direction.length();
+        direction.normalize();
+        
+        // Create road geometry
+        const roadGeometry = new THREE.BoxGeometry(1.5, 0.1, distance);
+        const roadMaterial = new THREE.MeshLambertMaterial({ color: 0x444444 });
+        const roadMesh = new THREE.Mesh(roadGeometry, roadMaterial);
+        
+        // Position road segment
+        const midPoint = new THREE.Vector3().addVectors(startNode, endNode).multiplyScalar(0.5);
+        roadMesh.position.copy(midPoint);
+        roadMesh.position.y = 0.05;
+        
+        // Rotate to face direction
+        roadMesh.lookAt(endNode.x, midPoint.y, endNode.z);
+        
+        roadMesh.receiveShadow = true;
+        this.scene.add(roadMesh);
+        
+        this.roadPath.push(roadMesh);
+    }
+    
+    finishRoadBuilding() {
+        this.roadBuildingMode = false;
+        this.roadNodes = [];
+        this.cancelPlacementMode();
+    }
+    
+    formatBuildingName(buildingType) {
+        return buildingType.split('-').map(word => 
+            word.charAt(0).toUpperCase() + word.slice(1)
+        ).join(' ');
     }
     
     removeBuilding(position) {
@@ -207,4 +290,3 @@ export class GameWorld {
         document.dispatchEvent(new CustomEvent('buildingDeselected'));
     }
 }
-

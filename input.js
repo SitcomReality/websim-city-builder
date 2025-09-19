@@ -14,11 +14,11 @@ export class InputHandler {
         this.lastMousePosition = { x: 0, y: 0 };
         this.mouseDownButton = -1;
 
-        // Camera controls
-        this.cameraDistance = 50;
-        this.cameraHeight = 40;
+        // Camera controls - adjusted for closer zoom
+        this.cameraDistance = 25; // Reduced from 50
+        this.cameraHeight = 20; // Reduced from 40
         this.cameraAngle = Math.PI / 4;
-        this.cameraPitch = Math.atan(this.cameraHeight / this.cameraDistance); // elevation angle
+        this.cameraPitch = Math.atan(this.cameraHeight / this.cameraDistance);
         this.targetPosition = new THREE.Vector3(0, 0, 0);
 
         // Mobile support
@@ -113,7 +113,7 @@ export class InputHandler {
         const zoomSpeed = 0.1;
         const zoomDelta = e.deltaY > 0 ? 1 + zoomSpeed : 1 - zoomSpeed;
 
-        this.cameraDistance = Math.max(10, Math.min(200, this.cameraDistance * zoomDelta));
+        this.cameraDistance = Math.max(5, Math.min(100, this.cameraDistance * zoomDelta)); // Changed min from 10 to 5, max from 200 to 100
         this.updateCameraPosition();
     }
 
@@ -151,7 +151,7 @@ export class InputHandler {
             const currentDistance = this.getTouchDistance();
             if (this.lastTouchDistance > 0) {
                 const zoomFactor = currentDistance / this.lastTouchDistance;
-                this.cameraDistance = Math.max(20, Math.min(100, this.cameraDistance / zoomFactor));
+                this.cameraDistance = Math.max(5, Math.min(100, this.cameraDistance / zoomFactor)); // Adjusted limits
                 this.updateCameraPosition();
             }
             this.lastTouchDistance = currentDistance;
@@ -187,7 +187,16 @@ export class InputHandler {
                 }
                 break;
             case 'Escape':
-                this.gameWorld.cancelPlacementMode();
+                if (this.gameWorld.roadBuildingMode) {
+                    this.gameWorld.finishRoadBuilding();
+                } else {
+                    this.gameWorld.cancelPlacementMode();
+                }
+                break;
+            case 'Enter':
+                if (this.gameWorld.roadBuildingMode) {
+                    this.gameWorld.finishRoadBuilding();
+                }
                 break;
         }
     }

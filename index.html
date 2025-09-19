@@ -1,3 +1,5 @@
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +29,9 @@
                     <div class="category" data-category="roads">
                         <h4>Roads & Infrastructure</h4>
                         <div class="building-grid" id="roads-buildings"></div>
+                        <div class="road-tools">
+                            <button id="road-path-tool" class="tool-button">🛣️ Path Tool</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -35,9 +40,20 @@
                 <div class="context-menu-content"></div>
             </div>
             
+            <div id="properties-panel" class="properties-panel hidden">
+                <div class="panel-header">
+                    <h3>Properties</h3>
+                    <button id="close-properties" class="close-button">×</button>
+                </div>
+                <div class="panel-content" id="properties-content">
+                    <!-- Properties will be populated here -->
+                </div>
+            </div>
+            
             <div id="info-panel" class="info-panel">
                 <div id="coordinates">Position: (0, 0)</div>
                 <div id="selected-info"></div>
+                <div id="mode-info"></div>
             </div>
         </div>
     </div>
@@ -51,8 +67,7 @@
         }
     }
     </script>
-    
+
     <script type="module" src="main.js"></script>
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
