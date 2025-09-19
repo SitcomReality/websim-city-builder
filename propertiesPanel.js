@@ -1,5 +1,3 @@
-
-```javascript
 export class PropertiesPanel {
     constructor(gameWorld) {
         this.gameWorld = gameWorld;
